@@ -8,7 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q BoykisserFloat*.zip
+      - run: |
+          unzip -q BoykisserFloat*.zip
+          sed -i 's/android.useAndroidX=false/android.useAndroidX=true/' BoykisserFloat/gradle.properties
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
